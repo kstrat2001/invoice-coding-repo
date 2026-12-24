@@ -1,7 +1,7 @@
 {
   "id": "invoice-coding",
   "satisfies": "invoice-coding@1.0",
-  "description": "The model is handed Copperleaf Cycle Works' cost-code chart (34 codes), its coding policy and a batch of 50 synthetic vendor invoices as one text, and replies with one JSON object giving each invoice one cost code. 4 batches, generated once by tools/generate.py (seed 20261028) and committed with their hashes. No tools.",
+  "description": "The model is handed Copperleaf Cycle Works' cost-code chart (34 codes), its coding policy and a batch of 50 synthetic vendor invoices as one text, and replies with one JSON object giving each invoice one cost code. 4 batches, generated once by eval/tools/generate.py (seed 20261028) and committed with their hashes. No tools.",
   "role": "ap-coder",
   "role_sha256": {
     "eval/roles/ap-coder.json": "de44de2f572b440887324999a787cba12a406653b1713c1e6ad5f32173684920",
@@ -11,28 +11,28 @@
     {
       "id": "batch-01",
       "input": "inputs/batch-01.txt",
-      "input_sha256": "00bfb3b5ccefb4908d8102c20713288031e212490e0dc4b025079ff763f60e43",
+      "input_sha256": "367b2f4d6af1f0dedf33fe94d13389b0868bc7dd30ed98713736da8909cb3cbe",
       "invoices": 50
     },
     {
       "id": "batch-02",
       "input": "inputs/batch-02.txt",
-      "input_sha256": "d76cad248ac8c69e53c2d82351762bb3be5c6dedc713d30a1270ff1dfe94e322",
+      "input_sha256": "11539582ed609fce5f35d1e7def9f046715dbaae4dcccbe0180d576197263425",
       "invoices": 50
     },
     {
       "id": "batch-03",
       "input": "inputs/batch-03.txt",
-      "input_sha256": "1d4858c784e4ea8d8378ad37e79044919f8fc277811f9dafa2007b578067ff8d",
+      "input_sha256": "709e779e6b2bdd882ba1a9a8861f62dbd665dee49f74c9e4f0b5834156d08d53",
       "invoices": 50
     },
     {
       "id": "batch-04",
       "input": "inputs/batch-04.txt",
-      "input_sha256": "2b7e903da931c1038b8ad60d288a97f15f880244b4e1cc6e90b54604fb9acc80",
+      "input_sha256": "c57aa921af093ed42efd532478e0b40334cc58d15b564b01114e4d53ac3cdf0f",
       "invoices": 50
     }
   ],
   "reply_room": "context: the run's context window (the profile's n_ctx) minus the prompt. Context is the run's configuration, recorded with it, not part of the eval.",
-  "pass": "a batch passes when every invoice gets the code in eval/answer-key.json; fields correct out of the batch's invoices are recorded beside the verdict and are the score. eval/grade.py is the stdlib reference and also breaks misses down by policy rule."
+  "pass": "a batch passes when every invoice gets the code in eval/answer-key.json; fields correct out of the batch's invoices are recorded beside the verdict and are the score. See eval/README.md."
 }

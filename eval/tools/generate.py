@@ -4,21 +4,23 @@ Everything here is synthetic and seeded, so the same seed always writes the
 same files. The output is committed with its hashes, so nothing is generated
 on the machine that runs the eval. Run from the repo root:
 
-    python3 tools/generate.py
+    python3 eval/tools/generate.py
 
 Each invoice is made from a "kind": what was bought, the code the policy in
 chart/cost-codes.md gives it, and the policy rules it tests (its tags). The
-code comes from the kind, never from reading the invoice back.
+code comes from the kind, never from reading the invoice back. An invoice for
+something that covers a span of time must say which span, or it is refused.
 """
 
 import hashlib
 import json
 import random
+import re
 from datetime import date, timedelta
 from decimal import Decimal
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 SEED = 20261028
 BATCHES = 4
 PER_BATCH = 50
@@ -316,7 +318,7 @@ def k_van_repair(rng, inv):
 
 def k_fuel(rng, inv):
     lines = [(f"Diesel, shop van, {d}", 1, D(rng.randint(48, 96)) + D("0.37")) for d in ("Oct 3", "Oct 11", "Oct 19", "Oct 27")[: rng.randint(2, 4)]]
-    inv.update(vendor="auto", lines=lines, vendor_index=1, date=date(2026, 10, 31))
+    inv.update(vendor="auto", lines=lines, vendor_index=1, date=date(2026, 10, 31), dated_in_line="Oct 3")
 
 
 def period_after(rng, inv, prepaid, months=12):
@@ -329,6 +331,22 @@ def period_after(rng, inv, prepaid, months=12):
     year, month = start.year + (start.month - 1 + months) // 12, (start.month - 1 + months) % 12 + 1
     end = date(year, month, 1) - timedelta(days=1)
     inv["period"] = (start, end)
+
+
+def span(inv, days_ahead, days):
+    """A short period starting soon after the invoice date. Takes nothing from the seeded generator."""
+    start = inv["date"] + timedelta(days=days_ahead)
+    inv["period"] = (start, start + timedelta(days=days - 1))
+
+
+def months_from(first, months):
+    """`months` whole months from the first day of the month."""
+    nxt = first.month - 1 + months
+    return first, date(first.year + nxt // 12, nxt % 12 + 1, 1) - timedelta(days=1)
+
+
+def next_month(d):
+    return (d.replace(day=1) + timedelta(days=32)).replace(day=1)
 
 
 def k_rent(rng, inv):
@@ -352,11 +370,12 @@ def k_deposit(rng, inv):
 
 
 def k_equipment_rental(rng, inv):
-    vendor, idx, desc, amount = rng.choice([
-        ("rental", 0, "Rental: 10x20 ft event tent with sidewalls, 3 days (Gravel Classic expo)", "640.00"),
-        ("rental", 1, "Rental: scissor lift, 2 days, for showroom signage install", "380.00"),
-        ("rental", 0, "Rental: PA system and 40 folding chairs, 1 day (customer clinic night)", "295.00"),
+    vendor, idx, desc, amount, days = rng.choice([
+        ("rental", 0, "Rental: 10x20 ft event tent with sidewalls, 3 days (Gravel Classic expo)", "640.00", 3),
+        ("rental", 1, "Rental: scissor lift, 2 days, for showroom signage install", "380.00", 2),
+        ("rental", 0, "Rental: PA system and 40 folding chairs, 1 day (customer clinic night)", "295.00", 1),
     ])
+    span(inv, 10, days)
     inv.update(vendor=vendor, vendor_index=idx, lines=[(desc, 1, D(amount))])
 
 
@@ -367,6 +386,13 @@ def k_utility(rng, inv):
         "6220": (1, "Water, sewer and trash service, 418 Tannery Row Unit B, bimonthly", 90, 210),
         "6230": (2, "Business fiber internet 500 Mbps and two mobile lines, monthly", 140, 230),
     }[code]
+    this_month = inv["date"].replace(day=1)
+    if code == "6210":
+        inv["dated_in_line"] = "September usage"
+    elif code == "6220":
+        inv["period"] = months_from(date(2026, 8, 1), 2)
+    else:
+        inv["period"] = months_from(this_month, 1)
     inv.update(vendor="utility", vendor_index=idx, lines=[(desc, 1, D(rng.randint(lo, hi)) + D("0.64"))])
 
 
@@ -413,17 +439,25 @@ def k_advertising(rng, inv):
     idx, desc, amount = rng.choice([(0, "Half-page ad, Falls Gazette weekend edition, Nov 7 and Nov 14", "520.00"),
                                     (0, "Online banner campaign, fallsgazette.example, 30 days", "350.00"),
                                     (1, "Printed flyers, A5 full color, 2,000 copies (winter tune-up promotion)", "214.00")])
+    if "30 days" in desc:
+        span(inv, 7, 30)
+    elif "Nov 7" in desc:
+        inv["dated_in_line"] = "Nov 7"
+    else:
+        inv["one_off"] = True  # printed goods
     inv.update(vendor="marketing", vendor_index=idx, lines=[(desc, 1, D(amount))])
 
 
 def k_sponsorship(rng, inv):
-    idx, desc, amount = rng.choice([(0, "Silver sponsorship, Marrow Falls Gravel Classic 2027, logo on finisher medals", "1500.00"),
-                                    (1, "Club kit sponsorship, Ridge Riders Cycling Club, 2027 season", "800.00")])
+    idx, desc, amount = rng.choice([(0, "Silver sponsorship, Marrow Falls Gravel Classic, logo on the event website and finisher medals", "1500.00"),
+                                    (1, "Club kit sponsorship, Ridge Riders Cycling Club", "800.00")])
+    inv["period"] = months_from(next_month(inv["date"]), 12)
     inv.update(vendor="events", vendor_index=idx, lines=[(desc, 1, D(amount))])
 
 
 def k_professional(rng, inv):
     if inv["code"] == "6700":
+        inv["dated_in_line"] = "September"
         inv.update(vendor="professional", vendor_index=0, lines=[("Monthly bookkeeping and bank reconciliation, September", 1, D("650.00")), ("Quarterly payroll tax filings", 1, D("180.00"))])
     else:
         inv.update(vendor="professional", vendor_index=1, lines=[("Review of storage unit lease (Unit C), 2.5 hours", 1, D("775.00")), ("Trademark search, shop name", 1, D("240.00"))])
@@ -432,16 +466,19 @@ def k_professional(rng, inv):
 def k_bank_fees(rng, inv):
     idx = rng.randint(0, 1)
     if idx == 0:
+        inv["period"] = months_from(date(2026, 9, 1), 1)
         lines = [("Monthly account maintenance fee", 1, D("25.00")), ("Incoming wire fees, 3 at $15.00", 1, D("45.00"))]
     else:
+        inv["dated_in_line"] = "September"
         lines = [("Card processing fees, September (2.6% + $0.10 per transaction)", 1, D(rng.randint(380, 760)) + D("0.18")), ("Chargeback fee", 1, D("15.00"))]
     inv.update(vendor="bank", vendor_index=idx, lines=lines)
 
 
 def k_training(rng, inv):
-    desc, amount = rng.choice([("Online course: Hydraulic brake service certification, 1 seat, self-paced", "349.00"),
-                               ("Online course: E-bike motor and battery diagnostics, 2 seats", "698.00"),
-                               ("In-person workshop: wheel building fundamentals, 1 seat", "425.00")])
+    desc, amount, days = rng.choice([("Online course: Hydraulic brake service certification, 1 seat, self-paced", "349.00", 90),
+                               ("Online course: E-bike motor and battery diagnostics, 2 seats", "698.00", 90),
+                               ("In-person workshop: wheel building fundamentals, 1 seat", "425.00", 2)])
+    span(inv, 14, days)
     inv.update(vendor="training", lines=[(desc, 1, D(amount))])
 
 
@@ -452,14 +489,17 @@ def k_meals(rng, inv):
 def k_travel(rng, inv):
     idx = rng.randint(0, 1)
     lines = [("Room, 2 nights, Northwest Bicycle Retailers trade show", 2, D("189.00"))] if idx == 0 else [("Airfare, round trip PDX-SFO, bike industry dealer summit, 1 passenger", 1, D("312.00"))]
+    span(inv, 21, 3 if idx == 0 else 4)
     inv.update(vendor="travel", vendor_index=idx, lines=lines)
 
 
 def k_cleaning(rng, inv):
+    inv["dated_in_line"] = "October"
     inv.update(vendor="cleaning", lines=[("Weekly cleaning, showroom and workshop, October (4 visits)", 4, D("95.00"))])
 
 
 def k_license(rng, inv):
+    inv["period"] = months_from(next_month(inv["date"]), 12)
     inv.update(vendor="city", lines=[("Business license renewal, retail and repair, Copperleaf Cycle Works", 1, D("150.00")), ("Sidewalk display permit", 1, D("45.00"))])
 
 
@@ -520,6 +560,36 @@ KINDS = {
     "license": ("7500", [], k_license),
     "donation": ("7600", [], k_donation),
 }
+
+# Goods, freight, finished work, refundable deposits (rule 6), meals and gifts: nothing here covers a span of time.
+ONE_OFF_KINDS = {
+    "parts", "parts+freight", "carrier-inbound", "carrier-inbound-bikes", "retail-lube", "bikes", "bikes+freight",
+    "apparel", "apparel-from-parts-vendor", "outsourced-repair", "deposit", "building-repair", "equipment-repair",
+    "small-tools", "small-tools-from-parts-vendor", "small-tools-qty-over-threshold", "equipment", "equipment+freight",
+    "equipment-at-threshold", "consumables", "consumables-from-parts-vendor", "office", "carrier-outbound", "legal",
+    "meals", "van-repair", "donation",
+}
+
+
+def refuse_unclear_period(inv):
+    """Rule 5 turns on when the covered period starts, so an invoice that has one and does not say when is refused."""
+    name = f"{inv['kind']} invoice"
+    text = " ".join(desc for desc, _, _ in inv["lines"])
+    prepaid = "prepaid" in inv["tags"]
+    if inv.get("period"):
+        days = (inv["period"][0] - inv["date"]).days
+        if not (days >= 115 if prepaid else days <= 60):
+            raise ValueError(f"{name}: its period starts {days} days after the invoice date, too close to 90 or on the wrong side")
+    elif prepaid:
+        raise ValueError(f"{name}: billed ahead, but it prints no covered period")
+    elif inv.get("dated_in_line"):
+        if inv["dated_in_line"] not in text:
+            raise ValueError(f"{name}: no line says {inv['dated_in_line']!r}")
+    elif inv["kind"] not in ONE_OFF_KINDS and not inv.get("one_off"):
+        raise ValueError(f"{name}: it can cover a period, but it states none")
+    if not inv.get("period") and re.search(r"\b20\d\d\b", text):
+        raise ValueError(f"{name}: a line names a year, but the invoice prints no covered period")
+
 
 # ---------------------------------------------------------------- rendering
 
@@ -586,6 +656,7 @@ def build_batch(rng, batch_no, counters):
         inv = {"kind": kind, "code": code, "tags": list(tags), "notes": [],
                "date": OCT + timedelta(days=rng.randint(0, 30)), "terms": rng.choice(["Net 30", "Net 15", "Due on receipt", "Net 30"])}
         builder(rng, inv)
+        refuse_unclear_period(inv)
         rows = VENDORS[inv["vendor"]]
         row = rows[inv["vendor_index"]] if "vendor_index" in inv else rng.choice(rows)
         counters[row[0]] = counters.get(row[0], rng.randint(1100, 8800)) + rng.randint(1, 37)
@@ -638,13 +709,13 @@ def main() -> None:
         "description": (
             f"The model is handed Copperleaf Cycle Works' cost-code chart (34 codes), its coding policy and a batch of "
             f"{PER_BATCH} synthetic vendor invoices as one text, and replies with one JSON object giving each invoice one "
-            f"cost code. {BATCHES} batches, generated once by tools/generate.py (seed {SEED}) and committed with their hashes. No tools."
+            f"cost code. {BATCHES} batches, generated once by eval/tools/generate.py (seed {SEED}) and committed with their hashes. No tools."
         ),
         "role": ROLE,
         "role_sha256": {f"eval/roles/{ROLE}.{ext}": sha256(ROOT / "eval" / "roles" / f"{ROLE}.{ext}") for ext in ("json", "md")},
         "cases": manifest_cases,
         "reply_room": "context: the run's context window (the profile's n_ctx) minus the prompt. Context is the run's configuration, recorded with it, not part of the eval.",
-        "pass": "a batch passes when every invoice gets the code in eval/answer-key.json; fields correct out of the batch's invoices are recorded beside the verdict and are the score. eval/grade.py is the stdlib reference and also breaks misses down by policy rule.",
+        "pass": "a batch passes when every invoice gets the code in eval/answer-key.json; fields correct out of the batch's invoices are recorded beside the verdict and are the score. See eval/README.md.",
     })
 
 

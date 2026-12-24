@@ -1,9 +1,8 @@
 """Stdlib reference grader: python3 eval/grade.py <batch> <reply file>.
 
-Reads the reply's first JSON object and compares each invoice's code with the
-batch's entry in eval/answer-key.json. Prints fields correct/expected, the
-same measure as the lab workload's verify.expect, then the misses broken down
-by policy rule (tag), and exits 0 only when every invoice matches.
+Applies the batch's own workload (verify.expect) with the comparison darkmux
+uses, eval/expect.py. Prints fields correct/expected, then the misses broken
+down by policy rule (tag), and exits 0 only when every invoice matches.
 """
 
 import json
@@ -11,41 +10,29 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from expect import first_object, grade
 
-def first_object(text: str):
-    decoder = json.JSONDecoder()
-    for i, ch in enumerate(text):
-        if ch == "{":
-            try:
-                value, _ = decoder.raw_decode(text, i)
-            except json.JSONDecodeError:
-                continue
-            if isinstance(value, dict):
-                return value
-    return None
+HERE = Path(__file__).resolve().parent
 
 
 def main() -> int:
-    batch, reply_path = sys.argv[1], sys.argv[2]
-    key = json.loads((Path(__file__).parent / "answer-key.json").read_text())[batch]
-    reply = first_object(Path(reply_path).read_text())
-    if reply is None:
-        print(f"fields 0/{len(key)}: no JSON object in the reply")
+    batch, reply = sys.argv[1], Path(sys.argv[2]).read_text(encoding="utf-8")
+    key = json.loads((HERE / "answer-key.json").read_text(encoding="utf-8"))[batch]
+    workload = json.loads((HERE / "workloads" / f"invoice-coding-{batch}.json").read_text(encoding="utf-8"))
+    missed, unreadable = grade(workload["workload"]["verify"]["expect"], reply)
+    if unreadable:
+        print(f"fields 0/{len(key)}: {unreadable}")
         return 1
-    missed = []
-    for number, entry in key.items():
-        got = reply.get(number)
-        got = str(got).strip() if isinstance(got, (str, int)) and not isinstance(got, bool) else None
-        if got != entry["code"]:
-            missed.append((number, entry, got))
-    correct = len(key) - len(missed)
-    print(f"fields {correct}/{len(key)}: " + (f"missed {', '.join(n for n, _, _ in missed)}" if missed else "all match"))
-    for number, entry, got in missed:
-        print(f"  {number}: expected {entry['code']} ({entry['kind']}), got {got}")
-    if missed:
-        by_tag = Counter(tag or "plain" for _, e, _ in missed for tag in (e["tags"] or [""]))
-        print("  misses by rule: " + ", ".join(f"{t} {n}" for t, n in by_tag.most_common()))
-    return 0 if not missed else 1
+    print(f"fields {len(key) - len(missed)}/{len(key)}: " + (f"missed {', '.join(missed)}" if missed else "all match"))
+    if not missed:
+        return 0
+    answer = first_object(reply)[0]
+    for number in missed:
+        got = json.dumps(answer[number]) if number in answer else "no entry"
+        print(f"  {number}: expected {key[number]['code']} ({key[number]['kind']}), got {got}")
+    by_tag = Counter(tag for number in missed for tag in (key[number]["tags"] or ["plain"]))
+    print("  misses by rule: " + ", ".join(f"{t} {n}" for t, n in by_tag.most_common()))
+    return 1
 
 
 if __name__ == "__main__":

@@ -340,6 +340,7 @@ INVOICE FEB-SVC-7180
 Date: 2026-10-23
 Terms: Net 30
 Customer: Copperleaf Cycle Works, 418 Tannery Row, Unit B, Marrow Falls, OR 97999
+Service period: 2026-09-01 - 2026-09-30
 
 1. Monthly account maintenance fee | qty 1 @ $25.00 = $25.00
 2. Incoming wire fees, 3 at $15.00 | qty 1 @ $45.00 = $45.00
@@ -356,6 +357,7 @@ Amount due: $70.00
 - Issued: 2026-10-06
 - Billed to: Copperleaf Cycle Works, 418 Tannery Row, Unit B, Marrow Falls, OR 97999
 - Payment terms: Net 30
+- Coverage: 2026-08-01 through 2026-09-30
 
 Items:
 - Water, sewer and trash service, 418 Tannery Row Unit B, bimonthly: $186.64
@@ -594,9 +596,11 @@ PO Box 77, Kessel Point, OR 97998 · (541) 555-0144 · billing@ridgeriders.examp
 
 **Bill to:** Copperleaf Cycle Works, 418 Tannery Row, Unit B, Marrow Falls, OR 97999
 
+Period covered: 01 Nov 2026 to 31 Oct 2027
+
 | Description | Qty | Unit price | Amount |
 | --- | --- | --- | --- |
-| Club kit sponsorship, Ridge Riders Cycling Club, 2027 season | 1 | $800.00 | $800.00 |
+| Club kit sponsorship, Ridge Riders Cycling Club | 1 | $800.00 | $800.00 |
 
 **Total due: $800.00**
 
@@ -667,6 +671,8 @@ Amount due: $1,640.00
 | MPA-4153 | October 4, 2026 | Net 30 |
 
 **Bill to:** Copperleaf Cycle Works, 418 Tannery Row, Unit B, Marrow Falls, OR 97999
+
+Period covered: October 18, 2026 to October 19, 2026
 
 | Description | Qty | Unit price | Amount |
 | --- | --- | --- | --- |
@@ -754,6 +760,8 @@ Resale certificate on file.
 
 **Bill to:** Copperleaf Cycle Works, 418 Tannery Row, Unit B, Marrow Falls, OR 97999
 
+Period covered: 01 Oct 2026 to 31 Oct 2026
+
 | Description | Qty | Unit price | Amount |
 | --- | --- | --- | --- |
 | Business fiber internet 500 Mbps and two mobile lines, monthly | 1 | $167.64 | $167.64 |
@@ -838,6 +846,8 @@ Amount due: $139.74
 
 **Bill to:** Copperleaf Cycle Works, 418 Tannery Row, Unit B, Marrow Falls, OR 97999
 
+Period covered: October 12, 2026 to October 14, 2026
+
 | Description | Qty | Unit price | Amount |
 | --- | --- | --- | --- |
 | Rental: 10x20 ft event tent with sidewalls, 3 days (Gravel Classic expo) | 1 | $640.00 | $640.00 |
@@ -853,6 +863,7 @@ INVOICE HPH-2824
 Date: October 28, 2026
 Terms: Net 30
 Customer: Copperleaf Cycle Works, 418 Tannery Row, Unit B, Marrow Falls, OR 97999
+Service period: November 18, 2026 - November 20, 2026
 
 1. Room, 2 nights, Northwest Bicycle Retailers trade show | qty 2 @ $189.00 = $378.00
 
@@ -868,6 +879,7 @@ Amount due: $378.00
 - Issued: 2026-10-12
 - Billed to: Copperleaf Cycle Works, 418 Tannery Row, Unit B, Marrow Falls, OR 97999
 - Payment terms: Net 30
+- Coverage: 2026-11-01 through 2027-10-31
 
 Items:
 - Business license renewal, retail and repair, Copperleaf Cycle Works: $150.00
