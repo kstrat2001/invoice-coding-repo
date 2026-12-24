@@ -86,6 +86,8 @@ There are 50 invoices in this batch.
 
 **Bill to:** Copperleaf Cycle Works, 418 Tannery Row, Unit B, Marrow Falls, OR 97999
 
+Period covered: November 12, 2026 to February 9, 2027
+
 | Description | Qty | Unit price | Amount |
 | --- | --- | --- | --- |
 | Online course: Hydraulic brake service certification, 1 seat, self-paced | 1 | $349.00 | $349.00 |
@@ -195,9 +197,10 @@ PO Box 418, Marrow Falls, OR 97999
 - Issued: October 6, 2026
 - Billed to: Copperleaf Cycle Works, 418 Tannery Row, Unit B, Marrow Falls, OR 97999
 - Payment terms: Net 30
+- Coverage: November 1, 2026 through October 31, 2027
 
 Items:
-- Silver sponsorship, Marrow Falls Gravel Classic 2027, logo on finisher medals: $1,500.00
+- Silver sponsorship, Marrow Falls Gravel Classic, logo on the event website and finisher medals: $1,500.00
 
 Total: $1,500.00
 
@@ -280,6 +283,8 @@ Total: $395.00
 
 **Bill to:** Copperleaf Cycle Works, 418 Tannery Row, Unit B, Marrow Falls, OR 97999
 
+Period covered: 01 Oct 2026 to 31 Oct 2026
+
 | Description | Qty | Unit price | Amount |
 | --- | --- | --- | --- |
 | Business fiber internet 500 Mbps and two mobile lines, monthly | 1 | $210.64 | $210.64 |
@@ -346,6 +351,7 @@ INVOICE HPH-2847
 Date: October 20, 2026
 Terms: Net 30
 Customer: Copperleaf Cycle Works, 418 Tannery Row, Unit B, Marrow Falls, OR 97999
+Service period: November 10, 2026 - November 12, 2026
 
 1. Room, 2 nights, Northwest Bicycle Retailers trade show | qty 2 @ $189.00 = $378.00
 
@@ -413,6 +419,8 @@ Amount due: $219.00
 | SER-2792 | October 30, 2026 | Due on receipt |
 
 **Bill to:** Copperleaf Cycle Works, 418 Tannery Row, Unit B, Marrow Falls, OR 97999
+
+Period covered: November 9, 2026 to November 11, 2026
 
 | Description | Qty | Unit price | Amount |
 | --- | --- | --- | --- |
@@ -625,6 +633,7 @@ Resale certificate on file.
 - Issued: 2026-10-08
 - Billed to: Copperleaf Cycle Works, 418 Tannery Row, Unit B, Marrow Falls, OR 97999
 - Payment terms: Net 30
+- Coverage: 2026-08-01 through 2026-09-30
 
 Items:
 - Water, sewer and trash service, 418 Tannery Row Unit B, bimonthly: $178.64
@@ -704,6 +713,7 @@ Amount due: $89.00
 - Issued: 2026-10-02
 - Billed to: Copperleaf Cycle Works, 418 Tannery Row, Unit B, Marrow Falls, OR 97999
 - Payment terms: Net 30
+- Coverage: 2026-08-01 through 2026-09-30
 
 Items:
 - Water, sewer and trash service, 418 Tannery Row Unit B, bimonthly: $200.64
@@ -811,6 +821,7 @@ Serial no. C46768. Warranty registered to the buyer.
 - Issued: 2026-10-21
 - Billed to: Copperleaf Cycle Works, 418 Tannery Row, Unit B, Marrow Falls, OR 97999
 - Payment terms: Net 15
+- Coverage: 2026-11-01 through 2027-10-31
 
 Items:
 - Business license renewal, retail and repair, Copperleaf Cycle Works: $150.00

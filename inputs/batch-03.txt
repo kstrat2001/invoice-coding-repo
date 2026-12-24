@@ -243,6 +243,7 @@ Resale certificate on file.
 - Issued: 2026-10-23
 - Billed to: Copperleaf Cycle Works, 418 Tannery Row, Unit B, Marrow Falls, OR 97999
 - Payment terms: Due on receipt
+- Coverage: 2026-11-01 through 2027-10-31
 
 Items:
 - Business license renewal, retail and repair, Copperleaf Cycle Works: $150.00
@@ -331,6 +332,7 @@ INVOICE HPH-2856
 Date: October 4, 2026
 Terms: Net 30
 Customer: Copperleaf Cycle Works, 418 Tannery Row, Unit B, Marrow Falls, OR 97999
+Service period: October 25, 2026 - October 27, 2026
 
 1. Room, 2 nights, Northwest Bicycle Retailers trade show | qty 2 @ $189.00 = $378.00
 
@@ -505,6 +507,7 @@ INVOICE FEB-SVC-7202
 Date: 2026-10-03
 Terms: Net 30
 Customer: Copperleaf Cycle Works, 418 Tannery Row, Unit B, Marrow Falls, OR 97999
+Service period: 2026-09-01 - 2026-09-30
 
 1. Monthly account maintenance fee | qty 1 @ $25.00 = $25.00
 2. Incoming wire fees, 3 at $15.00 | qty 1 @ $45.00 = $45.00
@@ -558,6 +561,7 @@ Serial no. H60842. Warranty registered to the buyer.
 - Issued: 2026-10-30
 - Billed to: Copperleaf Cycle Works, 418 Tannery Row, Unit B, Marrow Falls, OR 97999
 - Payment terms: Due on receipt
+- Coverage: 2026-08-01 through 2026-09-30
 
 Items:
 - Water, sewer and trash service, 418 Tannery Row Unit B, bimonthly: $123.64
@@ -620,9 +624,11 @@ PO Box 77, Kessel Point, OR 97998 · (541) 555-0144 · billing@ridgeriders.examp
 
 **Bill to:** Copperleaf Cycle Works, 418 Tannery Row, Unit B, Marrow Falls, OR 97999
 
+Period covered: 01 Nov 2026 to 31 Oct 2027
+
 | Description | Qty | Unit price | Amount |
 | --- | --- | --- | --- |
-| Club kit sponsorship, Ridge Riders Cycling Club, 2027 season | 1 | $800.00 | $800.00 |
+| Club kit sponsorship, Ridge Riders Cycling Club | 1 | $800.00 | $800.00 |
 
 **Total due: $800.00**
 
@@ -654,6 +660,8 @@ Total: $395.00
 | FW-3428 | 07 Oct 2026 | Net 30 |
 
 **Bill to:** Copperleaf Cycle Works, 418 Tannery Row, Unit B, Marrow Falls, OR 97999
+
+Period covered: 01 Oct 2026 to 31 Oct 2026
 
 | Description | Qty | Unit price | Amount |
 | --- | --- | --- | --- |
@@ -758,6 +766,7 @@ INVOICE LEH7939
 Date: 2026-10-12
 Terms: Net 15
 Customer: Copperleaf Cycle Works, 418 Tannery Row, Unit B, Marrow Falls, OR 97999
+Service period: 2026-10-22 - 2026-10-23
 
 1. Rental: scissor lift, 2 days, for showroom signage install | qty 1 @ $380.00 = $380.00
 
@@ -790,6 +799,8 @@ Total: $165.00
 | MPA-4191 | October 1, 2026 | Net 30 |
 
 **Bill to:** Copperleaf Cycle Works, 418 Tannery Row, Unit B, Marrow Falls, OR 97999
+
+Period covered: October 15, 2026 to October 16, 2026
 
 | Description | Qty | Unit price | Amount |
 | --- | --- | --- | --- |
