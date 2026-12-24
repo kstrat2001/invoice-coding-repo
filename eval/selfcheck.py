@@ -68,6 +68,11 @@ def replies(codes, sponsorship):
     yield "a draft object first", f"{but(**{first: '9999'})}\nCorrected: {text}", False
     yield "cut off", text[:-20], False
     yield "cut off with a whole answer nested in it", f'{{"draft": {text}, "final": {{"{first}"', False
+    for end in ("1.", "1e", "-", '"\\ud83d'):
+        yield f"cut off at {end} after a whole answer nested in it", f'{{"draft": {text}, "note": {end}', False
+    for value in ("1e999", '"\\ud800"', "NaN"):
+        yield f"an extra key darkmux cannot read: {value}", f'{text[:-1]}, "note": {value}}}', False
+    yield "an extra key with a paired surrogate", f'{text[:-1]}, "note": "\\ud83d\\udeb2"}}', True
     yield "empty", "", False
 
 
